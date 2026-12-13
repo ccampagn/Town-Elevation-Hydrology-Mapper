@@ -155,10 +155,8 @@ CELL_M = 10                           # 10 m cells; UTM zone picked per county (
 arcpy.env.overwriteOutput = True      # a town that crashed mid-run can't block the next run
 
 # NHDPlus: the VAA table has no shapes, so read it once for the whole state, not per town
-gdb = r"C:/Users/chris/Downloads/nhdplus_epasnapshot2022_nj_fgdb/nhdplus_epasnapshot2022_nj.gdb"
+gdb = r"C:/DEM/NJ_town/nhdplus_epasnapshot2022_nj.gdb"
 vaa_all = read_cols(gdb, "nhdplusflowlinevaa_nj", ["nhdplusid", "streamorde", "streamcalc"])
-
-
 for COUNTY in COUNTIES:
     print(f"Mapping every town in {COUNTY} County, {STATE}")
     subs = (county_subdivisions(state=STATE, county=COUNTY, cb=False, year=2025, cache=True).to_crs(epsg=4269))
